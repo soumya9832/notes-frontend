@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import NotesPage from "./pages/NotesPage";
+import SharedNotePage from "./pages/SharedNotePage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* Default route → Login */}
+        <Route path="/" element={<LoginPage />} />
+        
+        {/* Registration */}
+        <Route path="/register" element={<RegisterPage />} />
+        
+        {/* Protected user notes page */}
+        <Route path="/notes" element={<NotesPage />} />
+        
+        {/* Public shared note page */}
+        <Route path="/share/:noteId" element={<SharedNotePage />} />
+      </Routes>
+    </Router>
   );
 }
 
